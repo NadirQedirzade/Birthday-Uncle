@@ -41,7 +41,7 @@ export const gallery: GalleryItem[] = [
     src: '/images/gallery/memory-02.jpg',
     alt: 'Ailə yığıncağından bir kadr',
     caption: 'Ailə anları',
-    orientation: 'landscape',
+    orientation: 'square',
   },
   {
     id: 'memory-03',
@@ -62,7 +62,7 @@ export const gallery: GalleryItem[] = [
     src: '/images/gallery/memory-05.jpg',
     alt: 'Doğma insanlarla çəkilmiş fotoşəkil',
     caption: 'Doğma üzlər',
-    orientation: 'landscape',
+    orientation: 'portrait',
   },
   {
     id: 'memory-06',
@@ -83,6 +83,6 @@ export const gallery: GalleryItem[] = [
     src: '/images/gallery/memory-08.jpg',
     alt: 'Yadda qalan bir gündən fotoşəkil',
     caption: 'Yadda qalan gün',
-    orientation: 'square',
+    orientation: 'portrait',
   },
 ]
