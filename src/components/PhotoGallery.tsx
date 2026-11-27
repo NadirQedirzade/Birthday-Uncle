@@ -159,9 +159,10 @@ function GalleryTile({ item, index, status, onStatus, onOpen }: GalleryTileProps
           ? { duration: 0.4, ease: easeOut }
           : { ...spring.reveal, delay: (index % 2) * 0.06 }
       }
+      style={item.width && item.height ? { aspectRatio: `${item.width} / ${item.height}` } : undefined}
       className={cn(
         'relative overflow-hidden rounded-2xl bg-raised sm:rounded-3xl',
-        ratio[item.orientation],
+        !(item.width && item.height) && ratio[item.orientation],
       )}
     >
       {/* Stays mounted so it crossfades out as the photo fades in; hidden from assistive tech once loaded. */}
@@ -192,14 +193,6 @@ function GalleryTile({ item, index, status, onStatus, onOpen }: GalleryTileProps
         />
       )}
 
-      {loaded && (
-        <div className="tile-caption pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 via-black/25 to-transparent p-3.5 pt-14 text-left sm:p-5 sm:pt-16">
-          <p className="text-[0.9375rem] font-semibold leading-snug tracking-[-0.011em] text-white sm:text-base">
-            {item.caption}
-          </p>
-          {item.date ? <p className="mt-0.5 text-[0.8125rem] text-white/70">{item.date}</p> : null}
-        </div>
-      )}
 
       <div
         aria-hidden="true"
