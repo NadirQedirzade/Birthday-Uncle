@@ -22,8 +22,11 @@ export interface GalleryItem {
   alt: string
   /** Short caption shown on the tile and in the lightbox. */
   caption: string
-  /** Controls the tile's aspect ratio: portrait 4:5, landscape 3:2, square 1:1. */
+  /** Controls the tile's aspect ratio when width/height are not given: portrait 4:5, landscape 3:2, square 1:1. */
   orientation: Orientation
+  /** Real pixel size of the file. When both are set the tile uses the photo's own proportions, so nothing is cropped. */
+  width?: number
+  height?: number
   /** Optional, free-form, e.g. '1998' or 'Yay 2015'. */
   date?: string
 }
@@ -35,6 +38,8 @@ export const gallery: GalleryItem[] = [
     alt: 'Rövşən Qədirovun həyatından bir xatirə fotosu',
     caption: 'Birlikdə çəkilmiş xatirə',
     orientation: 'portrait',
+    width: 1128,
+    height: 1280,
   },
   {
     id: 'memory-02',
@@ -42,6 +47,8 @@ export const gallery: GalleryItem[] = [
     alt: 'Ailə yığıncağından bir kadr',
     caption: 'Ailə anları',
     orientation: 'square',
+    width: 1170,
+    height: 1152,
   },
   {
     id: 'memory-03',
@@ -49,6 +56,8 @@ export const gallery: GalleryItem[] = [
     alt: 'Yadda qalan günlərdən bir fotoşəkil',
     caption: 'Unudulmaz günlər',
     orientation: 'square',
+    width: 1293,
+    height: 1217,
   },
   {
     id: 'memory-04',
@@ -56,6 +65,8 @@ export const gallery: GalleryItem[] = [
     alt: 'Xüsusi bir andan çəkilmiş fotoşəkil',
     caption: 'Xüsusi bir an',
     orientation: 'portrait',
+    width: 1170,
+    height: 1555,
   },
   {
     id: 'memory-05',
@@ -63,6 +74,8 @@ export const gallery: GalleryItem[] = [
     alt: 'Doğma insanlarla çəkilmiş fotoşəkil',
     caption: 'Doğma üzlər',
     orientation: 'portrait',
+    width: 768,
+    height: 1280,
   },
   {
     id: 'memory-06',
@@ -70,6 +83,8 @@ export const gallery: GalleryItem[] = [
     alt: 'Köhnə illərdən qalan bir fotoşəkil',
     caption: 'Zamanın izi',
     orientation: 'portrait',
+    width: 623,
+    height: 1280,
   },
   {
     id: 'memory-07',
@@ -77,6 +92,8 @@ export const gallery: GalleryItem[] = [
     alt: 'Gündəlik həyatdan bir kadr',
     caption: 'Sadə, amma qiymətli anlar',
     orientation: 'landscape',
+    width: 1280,
+    height: 960,
   },
   {
     id: 'memory-08',
@@ -84,5 +101,7 @@ export const gallery: GalleryItem[] = [
     alt: 'Yadda qalan bir gündən fotoşəkil',
     caption: 'Yadda qalan gün',
     orientation: 'portrait',
+    width: 1170,
+    height: 1549,
   },
 ]
